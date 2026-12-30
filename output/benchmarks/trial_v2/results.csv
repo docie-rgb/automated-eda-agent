@@ -1,0 +1,3 @@
+﻿run,dataset,architecture,mode,model,required_rate,issue_recall,key_result_recall,unsupported_rate,value_accuracy,number_accuracy,tool_calls,llm_calls,input_tokens,output_tokens,seconds,cost_usd,tool_calls_by_task,max_tool_calls_per_task,rework_tool_calls,workers,reworks,report_items,report_by,missed,unsupported
+1,dataset_a,multi,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,8,10,31851,10679,35.55,0.00852,quality_1=4; relationship_1=2; descriptive_1=2,4,0,3,0,15,llm,,
+1,dataset_a,single,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,5,3,18724,5243,19.1,0.00449,single=5,5,0,1,0,10,llm,,

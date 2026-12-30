@@ -1,0 +1,8 @@
+[
+  {"name": "dataset_a", "label": "A. 공부 시간과 시험 점수 (단순)", "file": "samples/dataset_a.csv",
+   "goal": "시험 점수와 관련이 있는 변수를 알고 싶습니다."},
+  {"name": "dataset_b", "label": "B. 고객 소비 (혼합, 품질 문제 포함)", "file": "samples/dataset_b.csv",
+   "goal": "분석에 앞서 데이터 품질 문제를 찾고, 고객 등급과 소득에 따른 월 지출의 차이를 파악해 주세요."},
+  {"name": "dataset_c", "label": "C. 지점별 일일 판매 (시계열)", "file": "samples/dataset_c.csv",
+   "goal": "지점별 판매량이 기간에 따라 어떻게 변했는지, 프로모션 여부에 따라 판매량이 다른지 알고 싶습니다."}
+]

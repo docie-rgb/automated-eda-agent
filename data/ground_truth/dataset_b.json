@@ -1,0 +1,142 @@
+{
+ "dataset": "dataset_b",
+ "seed": 20261231,
+ "known_issues": [
+  [
+   "missing",
+   "income"
+  ],
+  [
+   "missing",
+   "age"
+  ],
+  [
+   "duplicate",
+   ""
+  ],
+  [
+   "type_mismatch",
+   "visits"
+  ],
+  [
+   "label_inconsistency",
+   "region"
+  ],
+  [
+   "outlier",
+   "monthly_spending"
+  ]
+ ],
+ "issue_counts": {
+  "duplicate": {
+   "": 14
+  },
+  "missing": {
+   "customer_id": 0,
+   "age": 18,
+   "region": 0,
+   "segment": 0,
+   "income": 36,
+   "monthly_spending": 0,
+   "visits": 0
+  },
+  "type_mismatch": {
+   "age": 0,
+   "income": 0,
+   "monthly_spending": 0,
+   "visits": 12
+  },
+  "label_inconsistency": {
+   "region": 15,
+   "segment": 0
+  },
+  "outlier": {
+   "age": 0,
+   "income": 3,
+   "monthly_spending": 11,
+   "visits": 2
+  }
+ },
+ "required_analyses": {
+  "데이터 품질 점검": [
+   "type_mismatch_count:"
+  ],
+  "지출 기술통계": [
+   "mean:monthly_spending"
+  ],
+  "이상치 탐지": [
+   "outlier_count_"
+  ],
+  "소득과 지출의 상관": [
+   "corr_pearson:income~monthly_spending",
+   "corr_spearman:income~monthly_spending"
+  ],
+  "등급별 지출 비교": [
+   "group_mean:monthly_spending|segment"
+  ]
+ },
+ "key_results": [
+  {
+   "name": "등급별 지출 차이",
+   "evidence": [
+    [
+     "group_mean:monthly_spending|segment"
+    ],
+    [
+     "group_median:monthly_spending|segment"
+    ]
+   ]
+  }
+ ],
+ "expected_values": {
+  "row_count": 614.0,
+  "duplicate_rows": 14.0,
+  "missing_count:customer_id": 0.0,
+  "missing_count:age": 18.0,
+  "missing_count:region": 0.0,
+  "missing_count:segment": 0.0,
+  "missing_count:income": 36.0,
+  "missing_count:monthly_spending": 0.0,
+  "missing_count:visits": 0.0,
+  "type_mismatch_count:age": 0.0,
+  "mean:age": 45.421140939597315,
+  "median:age": 47.0,
+  "std:age": 14.346685479311502,
+  "min:age": 20.0,
+  "max:age": 69.0,
+  "q25:age": 34.0,
+  "q75:age": 58.0,
+  "outlier_count_iqr1.5:age": 0.0,
+  "type_mismatch_count:income": 0.0,
+  "mean:income": 4194.413494809689,
+  "median:income": 4158.0,
+  "std:income": 872.2805248280802,
+  "min:income": 1833.0,
+  "max:income": 7021.0,
+  "q25:income": 3552.75,
+  "q75:income": 4809.75,
+  "outlier_count_iqr1.5:income": 3.0,
+  "type_mismatch_count:monthly_spending": 0.0,
+  "mean:monthly_spending": 692.765309446254,
+  "median:monthly_spending": 611.3499999999999,
+  "std:monthly_spending": 568.1182703061165,
+  "min:monthly_spending": 51.0,
+  "max:monthly_spending": 5972.1,
+  "q25:monthly_spending": 493.15000000000003,
+  "q75:monthly_spending": 770.575,
+  "outlier_count_iqr1.5:monthly_spending": 11.0,
+  "type_mismatch_count:visits": 12.0,
+  "mean:visits": 7.995016611295681,
+  "median:visits": 8.0,
+  "std:visits": 2.836939907070515,
+  "min:visits": 0.0,
+  "max:visits": 17.0,
+  "q25:visits": 6.0,
+  "q75:visits": 10.0,
+  "outlier_count_iqr1.5:visits": 2.0,
+  "label_variant_count:region": 15.0,
+  "label_variant_count:segment": 0.0,
+  "corr_pearson:income~monthly_spending": 0.18487299757319467,
+  "corr_pearson:age~monthly_spending": -0.049326833115552
+ }
+}

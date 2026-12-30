@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+uploads/
+*.log
+.DS_Store
+.vscode/
+.idea/
+# 재현 실험의 출력. 제출용 확정 결과는 results/final 에 있다.
+output/benchmarks/live/
+output/reports/live_*.json

@@ -1,0 +1,133 @@
+{
+ "dataset": "dataset_c",
+ "seed": 20261232,
+ "known_issues": [
+  [
+   "missing",
+   "avg_temperature"
+  ],
+  [
+   "outlier",
+   "revenue"
+  ]
+ ],
+ "issue_counts": {
+  "duplicate": {
+   "": 0
+  },
+  "missing": {
+   "date": 0,
+   "store": 0,
+   "promotion": 0,
+   "units_sold": 0,
+   "avg_temperature": 44,
+   "revenue": 0
+  },
+  "type_mismatch": {
+   "units_sold": 0,
+   "avg_temperature": 0,
+   "revenue": 0
+  },
+  "label_inconsistency": {
+   "store": 0,
+   "promotion": 0
+  },
+  "outlier": {
+   "units_sold": 0,
+   "avg_temperature": 0,
+   "revenue": 6
+  }
+ },
+ "required_analyses": {
+  "데이터 품질 점검": [
+   "type_mismatch_count:"
+  ],
+  "판매량 기술통계": [
+   "mean:units_sold"
+  ],
+  "기간별 추세": [
+   "ts_slope_per_period:"
+  ],
+  "지점별 추세": [
+   "ts_slope_per_period:mean:units_sold@day|store",
+   "ts_slope_per_period:mean:units_sold@week|store",
+   "ts_slope_per_period:mean:units_sold@month|store",
+   "ts_slope_per_period:mean:units_sold@quarter|store",
+   "ts_slope_per_period:sum:units_sold@day|store",
+   "ts_slope_per_period:sum:units_sold@week|store",
+   "ts_slope_per_period:sum:units_sold@month|store",
+   "ts_slope_per_period:sum:units_sold@quarter|store"
+  ],
+  "프로모션별 비교": [
+   "group_mean:units_sold|promotion"
+  ]
+ },
+ "key_results": [
+  {
+   "name": "프로모션 여부에 따른 판매량 차이",
+   "evidence": [
+    [
+     "group_mean:units_sold|promotion"
+    ],
+    [
+     "group_median:units_sold|promotion"
+    ]
+   ]
+  },
+  {
+   "name": "대전점 판매량 감소 추세",
+   "text": "대전점",
+   "evidence": [
+    [
+     "ts_slope_per_period",
+     "store=대전점"
+    ],
+    [
+     "ts_change_pct",
+     "store=대전점"
+    ]
+   ]
+  }
+ ],
+ "expected_values": {
+  "row_count": 2193.0,
+  "duplicate_rows": 0.0,
+  "missing_count:date": 0.0,
+  "missing_count:store": 0.0,
+  "missing_count:promotion": 0.0,
+  "missing_count:units_sold": 0.0,
+  "missing_count:avg_temperature": 44.0,
+  "missing_count:revenue": 0.0,
+  "type_mismatch_count:units_sold": 0.0,
+  "mean:units_sold": 201.7843137254902,
+  "median:units_sold": 204.0,
+  "std:units_sold": 60.213606161458436,
+  "min:units_sold": 63.0,
+  "max:units_sold": 355.0,
+  "q25:units_sold": 155.0,
+  "q75:units_sold": 245.0,
+  "outlier_count_iqr1.5:units_sold": 0.0,
+  "type_mismatch_count:avg_temperature": 0.0,
+  "mean:avg_temperature": 13.049185667752443,
+  "median:avg_temperature": 13.1,
+  "std:avg_temperature": 9.57010813806044,
+  "min:avg_temperature": -7.4,
+  "max:avg_temperature": 33.2,
+  "q25:avg_temperature": 4.2,
+  "q75:avg_temperature": 21.8,
+  "outlier_count_iqr1.5:avg_temperature": 0.0,
+  "type_mismatch_count:revenue": 0.0,
+  "mean:revenue": 2561.594163246694,
+  "median:revenue": 2551.0,
+  "std:revenue": 1069.4397261754032,
+  "min:revenue": 813.0,
+  "max:revenue": 19890.0,
+  "q25:revenue": 1944.0,
+  "q75:revenue": 3073.0,
+  "outlier_count_iqr1.5:revenue": 6.0,
+  "label_variant_count:store": 0.0,
+  "label_variant_count:promotion": 0.0,
+  "corr_pearson:revenue~units_sold": 0.723320856819287,
+  "corr_pearson:avg_temperature~units_sold": -0.05040951220073653
+ }
+}

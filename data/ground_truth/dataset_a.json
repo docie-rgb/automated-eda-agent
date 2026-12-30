@@ -1,0 +1,89 @@
+{
+ "dataset": "dataset_a",
+ "seed": 20261230,
+ "known_issues": [],
+ "issue_counts": {
+  "duplicate": {
+   "": 0
+  },
+  "missing": {
+   "study_hours": 0,
+   "sleep_hours": 0,
+   "exam_score": 0
+  },
+  "type_mismatch": {
+   "study_hours": 0,
+   "sleep_hours": 0,
+   "exam_score": 0
+  },
+  "label_inconsistency": {},
+  "outlier": {
+   "study_hours": 0,
+   "sleep_hours": 0,
+   "exam_score": 0
+  }
+ },
+ "required_analyses": {
+  "데이터 품질 점검": [
+   "missing_count:",
+   "type_mismatch_count:"
+  ],
+  "시험 점수 기술통계": [
+   "mean:exam_score"
+  ],
+  "분포 확인": [
+   "skewness:exam_score"
+  ],
+  "시험 점수와의 상관": [
+   "corr_pearson:exam_score~study_hours",
+   "corr_spearman:exam_score~study_hours"
+  ]
+ },
+ "key_results": [
+  {
+   "name": "공부 시간과 점수의 양의 상관",
+   "evidence": [
+    [
+     "corr_",
+     ":exam_score~study_hours"
+    ]
+   ]
+  }
+ ],
+ "expected_values": {
+  "row_count": 120.0,
+  "duplicate_rows": 0.0,
+  "missing_count:study_hours": 0.0,
+  "missing_count:sleep_hours": 0.0,
+  "missing_count:exam_score": 0.0,
+  "type_mismatch_count:study_hours": 0.0,
+  "mean:study_hours": 5.6674999999999995,
+  "median:study_hours": 5.8,
+  "std:study_hours": 2.560533114789335,
+  "min:study_hours": 1.0,
+  "max:study_hours": 10.0,
+  "q25:study_hours": 3.4,
+  "q75:study_hours": 7.925000000000001,
+  "outlier_count_iqr1.5:study_hours": 0.0,
+  "type_mismatch_count:sleep_hours": 0.0,
+  "mean:sleep_hours": 7.071666666666666,
+  "median:sleep_hours": 7.05,
+  "std:sleep_hours": 1.2287989171184537,
+  "min:sleep_hours": 5.1,
+  "max:sleep_hours": 9.0,
+  "q25:sleep_hours": 6.074999999999999,
+  "q75:sleep_hours": 8.2,
+  "outlier_count_iqr1.5:sleep_hours": 0.0,
+  "type_mismatch_count:exam_score": 0.0,
+  "mean:exam_score": 71.06916666666666,
+  "median:exam_score": 71.55,
+  "std:exam_score": 13.920457081221869,
+  "min:exam_score": 41.3,
+  "max:exam_score": 95.8,
+  "q25:exam_score": 61.275,
+  "q75:exam_score": 82.89999999999999,
+  "outlier_count_iqr1.5:exam_score": 0.0,
+  "corr_pearson:exam_score~study_hours": 0.9509569807420316,
+  "corr_pearson:exam_score~sleep_hours": -0.05886122699269048
+ }
+}

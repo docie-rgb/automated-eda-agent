@@ -1,0 +1,5 @@
+﻿run,dataset,architecture,mode,model,required_rate,issue_recall,key_result_recall,unsupported_rate,value_accuracy,number_accuracy,tool_calls,llm_calls,input_tokens,output_tokens,seconds,cost_usd,tool_calls_by_task,max_tool_calls_per_task,rework_tool_calls,citation_gaps,dropped_findings,workers,reworks,report_items,report_by,missed,unsupported
+1,dataset_a,multi,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,5,7,23388,6825,28.03,0.00575,basic_check_1=4; relationship_1=1,4,0,0,0,2,0,10,llm,,
+1,dataset_a,single,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,5,3,19831,4698,15.93,0.00433,single=5,5,0,0,0,1,0,10,llm,,
+1,dataset_c,multi,live,claude-haiku-5-5,1.0,1.0,1.0,0.0,1.0,1.0,10,13,49330,18373,51.92,0.01412,quality_1=2+0; descriptive_1=3; time_series_1=1; relationship_1=4,4,0,1,0,4,1,20,llm,,
+1,dataset_c,single,live,claude-haiku-5-5,1.0,1.0,0.5,0.0,1.0,1.0,9,3,23413,5598,23.42,0.00514,single=9,9,0,1,0,1,0,14,llm,대전점 판매량 감소 추세,

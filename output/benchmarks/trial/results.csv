@@ -1,0 +1,5 @@
+﻿run,dataset,architecture,mode,model,required_rate,issue_recall,key_result_recall,unsupported_rate,value_accuracy,number_accuracy,tool_calls,llm_calls,input_tokens,output_tokens,seconds,cost_usd,tool_calls_by_task,max_tool_calls_per_task,rework_tool_calls,citation_gaps,dropped_findings,workers,reworks,report_items,report_by,missed,unsupported
+1,dataset_a,multi,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,6,8,28832,7807,30.03,0.00679,relationship_1=2; general_1=4,4,0,0,0,2,0,13,llm,,
+1,dataset_a,single,live,claude-haiku-5-5,1.0,,1.0,0.0,1.0,1.0,5,3,22159,6163,21.11,0.0053,single=5,5,0,4,0,1,0,12,llm,,
+1,dataset_c,multi,live,claude-haiku-5-5,1.0,1.0,1.0,0.0,1.0,1.0,10,12,46193,13743,37.94,0.01149,quality_1=2; descriptive_1=3; time_series_1=2; categorical_1=3,3,0,0,0,4,0,17,llm,,
+1,dataset_c,single,live,claude-haiku-5-5,1.0,1.0,1.0,0.0714,1.0,1.0,9,3,25405,5838,23.78,0.00546,single=9,9,0,1,0,1,0,14,llm,,"프로모션 Y 일자의 분기 평균 판매량은 226.3에서 252.6으로 상승 추세지만(p=0.127, 통계적으로 유의하지 않음), N 일자는 199.5에서 190.0으로 추세가 거의 없다(p=0.964). [존재하지 않는 근거 키: trend_p:mean:units_sold@quarter|promotion=Y]"

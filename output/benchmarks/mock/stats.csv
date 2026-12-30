@@ -1,0 +1,77 @@
+﻿dataset,role,architecture,metric,name,n,mean,std,median,min,max
+dataset_a,개발 검증용,multi,required_rate,필수 분석 수행률,2,0.75,0.0,0.75,0.75,0.75
+dataset_a,개발 검증용,multi,key_result_recall,주요 결과 도달률,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,multi,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,multi,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,multi,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,multi,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,multi,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,multi,tool_calls,도구 호출 수,2,4.0,0.0,4.0,4.0,4.0
+dataset_a,개발 검증용,multi,llm_calls,LLM 호출 수,2,5.0,0.0,5.0,5.0,5.0
+dataset_a,개발 검증용,multi,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,multi,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,multi,seconds,실행 시간(초),2,0.33,0.056569,0.33,0.29,0.37
+dataset_a,개발 검증용,single,required_rate,필수 분석 수행률,2,0.75,0.0,0.75,0.75,0.75
+dataset_a,개발 검증용,single,key_result_recall,주요 결과 도달률,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,single,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,single,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,single,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,single,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,single,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_a,개발 검증용,single,tool_calls,도구 호출 수,2,4.0,0.0,4.0,4.0,4.0
+dataset_a,개발 검증용,single,llm_calls,LLM 호출 수,2,2.0,0.0,2.0,2.0,2.0
+dataset_a,개발 검증용,single,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,single,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_a,개발 검증용,single,seconds,실행 시간(초),2,0.13,0.0,0.13,0.13,0.13
+dataset_b,독립 검증용,multi,required_rate,필수 분석 수행률,2,0.8,0.0,0.8,0.8,0.8
+dataset_b,독립 검증용,multi,issue_recall,품질 문제 검출률,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,multi,key_result_recall,주요 결과 도달률,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,multi,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,multi,tool_calls,도구 호출 수,2,9.0,0.0,9.0,9.0,9.0
+dataset_b,독립 검증용,multi,llm_calls,LLM 호출 수,2,11.0,0.0,11.0,11.0,11.0
+dataset_b,독립 검증용,multi,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,multi,seconds,실행 시간(초),2,0.485,0.06364,0.485,0.44,0.53
+dataset_b,독립 검증용,single,required_rate,필수 분석 수행률,2,0.8,0.0,0.8,0.8,0.8
+dataset_b,독립 검증용,single,issue_recall,품질 문제 검출률,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,single,key_result_recall,주요 결과 도달률,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,single,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_b,독립 검증용,single,tool_calls,도구 호출 수,2,8.0,0.0,8.0,8.0,8.0
+dataset_b,독립 검증용,single,llm_calls,LLM 호출 수,2,2.0,0.0,2.0,2.0,2.0
+dataset_b,독립 검증용,single,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_b,독립 검증용,single,seconds,실행 시간(초),2,0.205,0.06364,0.205,0.16,0.25
+dataset_c,개발 검증용,multi,required_rate,필수 분석 수행률,2,0.6,0.0,0.6,0.6,0.6
+dataset_c,개발 검증용,multi,issue_recall,품질 문제 검출률,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,multi,key_result_recall,주요 결과 도달률,2,0.5,0.0,0.5,0.5,0.5
+dataset_c,개발 검증용,multi,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,multi,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,multi,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,multi,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,multi,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,multi,tool_calls,도구 호출 수,2,11.0,0.0,11.0,11.0,11.0
+dataset_c,개발 검증용,multi,llm_calls,LLM 호출 수,2,13.0,0.0,13.0,13.0,13.0
+dataset_c,개발 검증용,multi,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,multi,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,multi,seconds,실행 시간(초),2,0.405,0.021213,0.405,0.39,0.42
+dataset_c,개발 검증용,single,required_rate,필수 분석 수행률,2,0.6,0.0,0.6,0.6,0.6
+dataset_c,개발 검증용,single,issue_recall,품질 문제 검출률,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,single,key_result_recall,주요 결과 도달률,2,0.5,0.0,0.5,0.5,0.5
+dataset_c,개발 검증용,single,unsupported_rate,근거 없는 발견 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,single,content_error_rate,내용 오류 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,single,citation_error_rate,근거 키 오기재 비율,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,single,value_accuracy,계산 정확도,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,single,number_accuracy,보고서 숫자 일치율,2,1.0,0.0,1.0,1.0,1.0
+dataset_c,개발 검증용,single,tool_calls,도구 호출 수,2,10.0,0.0,10.0,10.0,10.0
+dataset_c,개발 검증용,single,llm_calls,LLM 호출 수,2,2.0,0.0,2.0,2.0,2.0
+dataset_c,개발 검증용,single,input_tokens,입력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,single,output_tokens,출력 토큰,2,0.0,0.0,0.0,0.0,0.0
+dataset_c,개발 검증용,single,seconds,실행 시간(초),2,0.17,0.014142,0.17,0.16,0.18
