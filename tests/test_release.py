@@ -98,6 +98,18 @@ def test_limits_cannot_be_removed_by_configuration(monkeypatch, raw, expected):
     assert limits == Limits(MAX_SESSION_RUNS, MAX_DAILY_RUNS, expected)
 
 
+def test_stored_live_and_mock_results_are_labelled(monkeypatch):
+    app = launch(monkeypatch, "")
+    app.sidebar.radio(key="source").set_value("저장된 결과 보기").run()
+    pick = app.sidebar.selectbox(key="stored_pick")
+    for prefix, live in (("[본 실험, 실제 모델]", True), ("[모의 LLM]", False)):
+        pick.set_value(next(o for o in pick.options if o.startswith(prefix))).run()
+        app.sidebar.button[0].click().run()
+        assert not app.exception
+        assert any("실제 Claude API로 실행해" in x.value for x in app.success) == live
+        assert any("모의 LLM 결과입니다" in x.value for x in app.warning) != live
+
+
 def test_final_results_are_intact_and_reproducible():
     assert verify_results.changed_files() == [] and verify_results.recomputed_differences() == []
 

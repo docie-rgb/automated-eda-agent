@@ -1,5 +1,8 @@
 # 과제 보고서: Automated EDA Agent
 
+저장소: https://github.com/docie-rgb/automated-eda-agent  
+데모: https://docie-automated-eda-agent.streamlit.app (API 키 없이 이용 가능)
+
 실험일 2026-12-30, 모델 Claude Haiku 5.5(effort medium). 모든 수치는 제출용으로 확정해 보존한 `results/final/`의 실제 실행 결과다.
 
 ## 결론
@@ -255,7 +258,7 @@ flowchart TD
 
 ## 결과 보존과 재현
 
-설치와 실행은 Windows의 Python 3.13에서 검증했다. Python 3.12와 macOS, Linux의 로컬 환경에서는 직접 검증하지 않았다.
+설치와 실행은 Windows의 Python 3.13에서 검증했다. Python 3.12와 macOS, Linux의 로컬 환경에서는 직접 검증하지 않았다. 공개 데모는 Streamlit Community Cloud(Linux, Python 3.13.18)에 API 키 없이 배포했다.
 
 30회 실행 기록, 통계, 감사 결과, 실험 규약은 `results/final/`에 확정본으로 보존했다. 실험 코드는 이 폴더에 쓰지 않는다.
 

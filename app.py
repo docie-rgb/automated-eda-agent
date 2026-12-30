@@ -74,7 +74,9 @@ def banner(run: RunRecord, stored: bool):
     if run.mode == "mock":
         st.warning("모의 LLM 결과입니다. 통계값은 실제로 계산했지만 계획과 문장은 규칙으로 만들었습니다. "
                    "언어모델의 분석 품질을 나타내지 않으며, 실행 시간에는 호출마다 넣은 인위적인 지연이 포함됩니다.", icon=":material/science:")
-    if stored:
+    if stored and run.mode == "live":
+        st.success(f"실제 Claude API로 실행해 저장한 결과입니다. 모의 결과가 아닙니다. 모델 {run.model}, 실행 시각 {run.created_at}", icon=":material/verified:")
+    elif stored:
         st.info(f"저장된 결과를 보고 있습니다. 실행 시각 {run.created_at}, 모델 {run.model}", icon=":material/history:")
     elif run.mode == "live":
         st.success(f"방금 실제로 실행한 결과입니다. 모델 {run.model}", icon=":material/bolt:")

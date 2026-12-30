@@ -2,6 +2,8 @@
 
 CSV나 Excel 파일을 올리면 데이터에 맞는 분석 과제를 만들고, 여러 워커가 병렬로 계산한 결과를 점검해 보고서로 정리하는 LangGraph 멀티 에이전트입니다.
 
+**데모: https://docie-automated-eda-agent.streamlit.app** (API 키 없이 모의 실행과 저장된 실제 결과를 볼 수 있습니다. 오래 쓰지 않아 잠들어 있으면 화면의 버튼을 눌러 깨우고 잠시 기다려 주세요.)
+
 **English summary.** An exploratory data analysis agent built with LangGraph's orchestrator-worker pattern. A planner creates one to five tasks depending on the data, workers run in parallel through `Send`, a reviewer reassigns only the tasks that fail, and a synthesizer writes the report. All statistics are computed in Python. Code compares the numbers in the report's findings with the computed values they cite and flags mismatches. It does not check the limitations and next-steps sections, and it does not judge whether the interpretation or the chosen method is appropriate. The repository includes a single-agent baseline and a reproducible comparison harness.
 
 In a frozen 30-run benchmark with Claude Haiku 5.5, the single agent was the better choice for these small tables: the multi-agent version cost 1.6 to 2.9 times as much and took 1.5 to 2.6 times as long, with no clear gain in analytical quality. Automated checks flagged 11 findings, and a follow-up review of those 11 confirmed no wrong analysis among them. That review did not cover the full reports: one misreported sample size was found outside the checked sections, and the multi-agent version chose an outlier-sensitive correlation in all five runs on one dataset. Details are in [REPORT.md](REPORT.md) (Korean).
@@ -36,7 +38,7 @@ flowchart LR
 
 ## 설치와 실행
 
-**Python 3.13을 권장합니다.** Windows의 Python 3.13에서 새 가상환경 설치, 전체 테스트, 앱 실행을 검증했습니다. Python 3.12와 macOS, Linux의 로컬 환경에서는 직접 검증하지 않았습니다. Python 3.11에서는 numpy를 설치할 수 없습니다.
+**Python 3.13을 권장합니다.** Windows의 Python 3.13에서 새 가상환경 설치, 전체 테스트, 앱 실행을 검증했습니다. Python 3.12와 macOS, Linux의 로컬 환경에서는 직접 검증하지 않았습니다. 공개 데모는 Streamlit Community Cloud(Linux, Python 3.13.18)에서 실행됩니다. Python 3.11에서는 numpy를 설치할 수 없습니다.
 
 ```bash
 python -m venv .venv            # 여러 버전이 있다면 Windows: py -3.13 -m venv .venv
