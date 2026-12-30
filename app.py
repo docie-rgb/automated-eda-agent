@@ -99,6 +99,21 @@ def show_overview(profile: dict, df: pd.DataFrame | None):
         st.dataframe(df.head(20), hide_index=True, width="stretch")
 
 
+def show_worker_output(r: WorkerResult, numbered: bool):
+    """워커가 돌려준 발견과, 각 발견이 인용한 계산값."""
+    st.markdown("##### 돌려준 결과" + (f" ({r.attempt + 1}차)" if numbered else ""))
+    facts = r.facts()
+    if not r.findings:
+        st.caption("돌려준 발견이 없습니다.")
+    for f in r.findings:
+        st.markdown(f"- {f.statement}")
+        st.caption("근거: " + ", ".join(f"`{k}` = {facts.get(k, '이 시도의 계산값에 없음')}" for k in f.evidence_keys))
+    for x in r.limitations:
+        st.caption(f"워커가 적은 한계: {x}")
+    for x in r.errors:
+        st.error(x)
+
+
 def show_execution(run: RunRecord):
     u = run.usage
     cost = run.cost_usd
@@ -108,17 +123,22 @@ def show_execution(run: RunRecord):
         col.metric(k, v)
     st.plotly_chart(timeline(run), width="stretch", key="timeline", config=NO_BAR)
     st.caption("막대는 기록된 시작과 종료 시각입니다. 워커 막대가 겹친 구간은 동시에 실행된 구간입니다.")
-    st.subheader("오케스트레이터가 만든 과제")
+    st.subheader("워커별 과제와 결과")
+    st.caption("오케스트레이터가 나눈 과제입니다. 펼치면 워커가 받은 과제, 돌려준 결과, 점검 내용을 볼 수 있습니다.")
     st.write(run.plan_rationale)
-    for t in run.tasks:
+    for n, t in enumerate(run.tasks):
         attempts = [r for r in run.results if r.task_id == t.task_id]
         reviews = [v for v in run.reviews if v.task_id == t.task_id]
         last = DECISION[reviews[-1].decision] if reviews else "점검 전"
         rework = ", 재작업 1회" if len(attempts) > 1 else ""
-        with st.expander(f"{t.title}: {last}{rework}"):
+        with st.expander(f"{t.title}: {last}{rework}", expanded=n == 0):
+            st.markdown("##### 받은 과제")
             st.markdown(f"**지시** {t.objective}")
             st.markdown(f"**대상 열** {', '.join(t.target_columns)}")
             st.markdown(f"**허용 도구** {', '.join(t.allowed_tools)}")
+            for r in attempts:
+                show_worker_output(r, len(attempts) > 1)
+            st.markdown("##### 실행 기록과 점검")
             st.dataframe(pd.DataFrame([{
                 "시도": r.attempt + 1, "상태": "오류" if r.errors else "완료", "도구 호출": r.used_tool_calls(),
                 "실행한 도구": ", ".join(r.executed_tools), "LLM 호출": r.token_usage.llm_calls,

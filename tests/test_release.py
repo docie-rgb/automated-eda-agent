@@ -110,6 +110,15 @@ def test_stored_live_and_mock_results_are_labelled(monkeypatch):
         assert any("모의 LLM 결과입니다" in x.value for x in app.warning) != live
 
 
+def test_each_worker_shows_its_task_and_returned_findings(monkeypatch):
+    app = launch(monkeypatch, "")
+    app.sidebar.button[0].click().run()
+    run, shown = app.session_state["run"], [m.value for m in app.markdown]
+    assert not app.exception and run.tasks and all(r.findings for r in run.results)
+    assert all(f"**지시** {t.objective}" in shown for t in run.tasks)
+    assert all(f"- {f.statement}" in shown for r in run.results for f in r.findings)
+
+
 def test_final_results_are_intact_and_reproducible():
     assert verify_results.changed_files() == [] and verify_results.recomputed_differences() == []
 
